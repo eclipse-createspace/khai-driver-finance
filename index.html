@@ -209,7 +209,12 @@
     $('txDate').value = new Date().toISOString().slice(0,10);
 
     function showToast(msg){ $('toast').textContent=msg; $('toast').classList.remove('hidden'); setTimeout(()=>$('toast').classList.add('hidden'),3200); }
-    function showLoginError(target,msg){ $(target).textContent=msg; $(target).classList.remove('hidden'); }
+    function showLoginError(target,msg){
+      const el = $(target);
+      if(!el){ console.error('Elemen pesan login tidak ditemukan:', target, msg); return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
     function usernameToEmail(username){ const value=username.trim(); return value.includes('@') ? value.toLowerCase() : value.toLowerCase()+'@khai.local'; }
     function setBusy(buttonId,b){
       const button=$(buttonId); button.disabled=b;
@@ -334,7 +339,13 @@
           currentUser=user;
           if(!user){showLogin();return;}
           try{await loadDriverData(user);showApp();navigate('dashboard');}
-          catch(err){console.error(err);await signOut(auth);showLogin();showLoginError(err.message||'Profil akun belum siap. Hubungi admin.');}
+          catch(err){
+            console.error('Gagal memuat dashboard:', err);
+            await signOut(auth);
+            showLogin();
+            showLoginMode('admin');
+            showLoginError('adminLoginError', err.message || 'Profil akun belum siap. Hubungi administrator.');
+          }
         });
       }catch(err){console.error(err);showLoginError('Konfigurasi Firebase tidak valid.');}
     } else {
