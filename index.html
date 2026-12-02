@@ -34,6 +34,11 @@
         var(--bg);
     }
     .login-wrap{background:#fffdf8}
+    .login-card .login-divider{display:flex;align-items:center;gap:12px;margin:24px 0 16px;color:#9a927f;font-size:11px;font-weight:700;letter-spacing:.08em}
+    .login-divider:before,.login-divider:after{content:"";height:1px;background:#e8e2d2;flex:1}
+    .admin-entry{width:100%;border:1px solid #c9a45b;background:#fffdf8;color:#174b39;border-radius:12px;padding:12px 16px;font-weight:750}
+    .admin-entry:hover{background:#f4efdf}
+    .login-back{border:0;background:transparent;color:#98763b;font-size:12px;font-weight:700;padding:10px 0;margin-top:8px}
     .login-brand{
       background:
         radial-gradient(circle at 16% 14%,rgba(201,164,91,.24),transparent 30%),
@@ -120,15 +125,37 @@
       <div class="brand-copy"><h1>Urus keuangan kerja, lebih mudah.</h1><p>Portal pribadi driver KHAI Rentcar untuk memantau perjalanan, penghasilan, potongan, dan saldo bersih dalam satu tempat.</p></div>
       <div class="brand-foot">© <span id="year"></span> KHAI Rentcar · Private Driver Portal</div>
     </div>
-    <div class="login-side"><form id="loginForm" class="login-card">
-      <div style="font-size:12px;color:#0b7657;font-weight:800;letter-spacing:.12em;margin-bottom:13px">WELCOME BACK</div>
-      <h2>Masuk ke akun</h2><p class="sub">Admin dapat masuk menggunakan email. Driver masuk menggunakan ID driver dan password yang diberikan administrator.</p>
-      <div class="field"><label for="username">Email Admin / ID Driver</label><input id="username" autocomplete="username" placeholder="Email admin atau ID driver" required /></div>
-      <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required /><button type="button" id="togglePass" class="toggle-pass" aria-label="Tampilkan password">◉</button></div></div>
-      <div id="loginError" class="error hidden" role="alert"></div>
-      <button id="loginButton" class="primary login-btn" type="submit">Login <span aria-hidden="true">→</span></button>
-      <p class="notice">Akses terbatas untuk personel KHAI Rentcar. Jika mengalami kendala login, hubungi administrator.</p>
-    </form></div>
+    <div class="login-side">
+      <div class="login-card">
+        <div id="driverLoginPanel">
+          <div style="font-size:12px;color:#a9823e;font-weight:800;letter-spacing:.12em;margin-bottom:13px">PORTAL DRIVER</div>
+          <h2>Login Driver</h2>
+          <p class="sub">Masuk menggunakan ID Driver dan password yang diberikan administrator.</p>
+          <form id="driverLoginForm">
+            <div class="field"><label for="driverUsername">ID Driver</label><input id="driverUsername" autocomplete="username" placeholder="Masukkan ID Driver" required /></div>
+            <div class="field"><label for="driverPassword">Password</label><div class="password-wrap"><input id="driverPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required /><button type="button" id="toggleDriverPass" class="toggle-pass" aria-label="Tampilkan password">◉</button></div></div>
+            <div id="driverLoginError" class="error hidden" role="alert"></div>
+            <button id="driverLoginButton" class="primary login-btn" type="submit">Login sebagai Driver →</button>
+          </form>
+          <div class="login-divider">AKSES KHUSUS PENGELOLA</div>
+          <button type="button" id="showAdminLogin" class="admin-entry">Login Admin</button>
+          <p class="notice">Akses driver bersifat pribadi. Jika mengalami kendala login, hubungi administrator.</p>
+        </div>
+        <div id="adminLoginPanel" class="hidden">
+          <div style="font-size:12px;color:#a9823e;font-weight:800;letter-spacing:.12em;margin-bottom:13px">AKSES ADMINISTRATOR</div>
+          <h2>Login Admin</h2>
+          <p class="sub">Gunakan email admin dan password administrator untuk masuk ke portal pengelolaan.</p>
+          <form id="adminLoginForm">
+            <div class="field"><label for="adminEmail">Email Admin</label><input id="adminEmail" type="email" autocomplete="username" placeholder="nama@email.com" required /></div>
+            <div class="field"><label for="adminPassword">Password Admin</label><div class="password-wrap"><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password admin" required /><button type="button" id="toggleAdminPass" class="toggle-pass" aria-label="Tampilkan password">◉</button></div></div>
+            <div id="adminLoginError" class="error hidden" role="alert"></div>
+            <button id="adminLoginButton" class="primary login-btn" type="submit">Masuk sebagai Admin →</button>
+          </form>
+          <button type="button" id="backToDriverLogin" class="login-back">← Kembali ke Login Driver</button>
+          <p class="notice">Hak administrator tetap diverifikasi oleh Firebase.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="appScreen" class="app hidden">
@@ -182,22 +209,55 @@
     $('txDate').value = new Date().toISOString().slice(0,10);
 
     function showToast(msg){ $('toast').textContent=msg; $('toast').classList.remove('hidden'); setTimeout(()=>$('toast').classList.add('hidden'),3200); }
-    function showLoginError(msg){ $('loginError').textContent=msg; $('loginError').classList.remove('hidden'); }
+    function showLoginError(target,msg){ $(target).textContent=msg; $(target).classList.remove('hidden'); }
     function usernameToEmail(username){ const value=username.trim(); return value.includes('@') ? value.toLowerCase() : value.toLowerCase()+'@khai.local'; }
-    function setBusy(b){ $('loginButton').disabled=b; $('loginButton').textContent=b?'Memproses...':'Login →'; }
+    function setBusy(buttonId,b){
+      const button=$(buttonId); button.disabled=b;
+      button.textContent=b?'Memproses...':(buttonId==='adminLoginButton'?'Masuk sebagai Admin →':'Login sebagai Driver →');
+    }
+    function showLoginMode(mode){
+      $('driverLoginPanel').classList.toggle('hidden',mode!=='driver');
+      $('adminLoginPanel').classList.toggle('hidden',mode!=='admin');
+      $('driverLoginError').classList.add('hidden');
+      $('adminLoginError').classList.add('hidden');
+    }
+    $('showAdminLogin').addEventListener('click',()=>showLoginMode('admin'));
+    $('backToDriverLogin').addEventListener('click',()=>showLoginMode('driver'));
+    $('toggleDriverPass').addEventListener('click',()=>{const p=$('driverPassword');p.type=p.type==='password'?'text':'password';});
+    $('toggleAdminPass').addEventListener('click',()=>{const p=$('adminPassword');p.type=p.type==='password'?'text':'password';});
 
-    $('togglePass').addEventListener('click',()=>{ const p=$('password'); p.type=p.type==='password'?'text':'password'; });
-    $('loginForm').addEventListener('submit',async(e)=>{
-      e.preventDefault(); $('loginError').classList.add('hidden');
-      if(!auth){ showLoginError('Firebase belum dikonfigurasi. Isi firebaseConfig terlebih dahulu.'); return; }
-      const username=$('username').value.trim(); const password=$('password').value;
-      const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username);
-      const isDriverId=/^[a-zA-Z0-9._-]{3,40}$/.test(username);
-      if(!isEmail && !isDriverId){ showLoginError('Masukkan email admin yang valid atau ID Driver yang benar.'); return; }
-      setBusy(true);
-      try{ await signInWithEmailAndPassword(auth,usernameToEmail(username),password); }
-      catch(err){ console.error(err); const map={ 'auth/invalid-credential':'ID Driver atau password salah.','auth/user-not-found':'Akun tidak ditemukan.','auth/wrong-password':'Password salah.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Periksa koneksi internet Anda.' }; showLoginError(map[err.code]||'Login gagal. Periksa ID Driver dan password.'); }
-      finally{ setBusy(false); }
+    $('driverLoginForm').addEventListener('submit',async(e)=>{
+      e.preventDefault(); $('driverLoginError').classList.add('hidden');
+      if(!auth){showLoginError('driverLoginError','Firebase belum dikonfigurasi.');return;}
+      const username=$('driverUsername').value.trim(), password=$('driverPassword').value;
+      if(!/^[a-zA-Z0-9._-]{3,40}$/.test(username)){showLoginError('driverLoginError','Masukkan ID Driver yang benar.');return;}
+      setBusy('driverLoginButton',true);
+      try{await signInWithEmailAndPassword(auth,usernameToEmail(username),password);}
+      catch(err){
+        console.error(err);
+        const map={'auth/invalid-credential':'ID Driver atau password salah.','auth/user-not-found':'Akun driver tidak ditemukan.','auth/wrong-password':'Password driver salah.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Periksa koneksi internet Anda.'};
+        showLoginError('driverLoginError',map[err.code]||'Login driver gagal. Periksa ID Driver dan password.');
+      }finally{setBusy('driverLoginButton',false);}
+    });
+
+    $('adminLoginForm').addEventListener('submit',async(e)=>{
+      e.preventDefault(); $('adminLoginError').classList.add('hidden');
+      if(!auth){showLoginError('adminLoginError','Firebase belum dikonfigurasi.');return;}
+      const email=$('adminEmail').value.trim().toLowerCase(), password=$('adminPassword').value;
+      if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){showLoginError('adminLoginError','Masukkan alamat email admin yang valid.');return;}
+      setBusy('adminLoginButton',true);
+      try{
+        const credential=await signInWithEmailAndPassword(auth,email,password);
+        const token=await credential.user.getIdTokenResult(true);
+        if(token.claims.admin!==true){
+          await signOut(auth);
+          showLoginError('adminLoginError','Akun ini belum memiliki hak Admin Firebase.');
+        }
+      }catch(err){
+        console.error(err);
+        const map={'auth/invalid-credential':'Email atau password admin salah.','auth/user-not-found':'Akun admin tidak ditemukan.','auth/wrong-password':'Password admin salah.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Periksa koneksi internet Anda.'};
+        showLoginError('adminLoginError',map[err.code]||'Login admin gagal. Periksa email dan password.');
+      }finally{setBusy('adminLoginButton',false);}
     });
 
     $('logoutButton').addEventListener('click',async()=>{ if(auth) await signOut(auth); });
@@ -265,7 +325,7 @@
     });
 
     function showApp(){ $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden'); }
-    function showLogin(){ $('appScreen').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('password').value=''; }
+    function showLogin(){ $('appScreen').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('driverPassword').value='';$('adminPassword').value='';showLoginMode('driver'); }
 
     const configured= firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('GANTI_') && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith('GANTI_');
     if(configured){
