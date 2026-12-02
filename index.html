@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b32" />
+  <meta name="description" content="KHAI Rentcar Driver Financial Portal" />
+  <title>KHAI Driver Finance</title>
+  <style>
+    :root{--green:#073b32;--green2:#0b5b49;--mint:#dff3e9;--bg:#f3f6f5;--ink:#172b26;--muted:#71817b;--line:#e7eeeb;--white:#fff;--red:#c44d4d;--gold:#e9bd65;--shadow:0 12px 35px rgba(13,48,39,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}.login-brand{background:radial-gradient(circle at 15% 15%,#176b56,transparent 38%),linear-gradient(145deg,#062c26,#0b5846);color:white;padding:clamp(32px,7vw,90px);display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;position:relative;overflow:hidden}.login-brand:after{content:"";position:absolute;width:460px;height:460px;border:1px solid #ffffff20;border-radius:50%;right:-170px;bottom:-170px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.brand-logo{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.08em}.logo-mark{width:45px;height:45px;border:1px solid #ffffff66;border-radius:14px;display:grid;place-items:center;font-size:22px}.brand-copy{max-width:560px;position:relative;z-index:1}.brand-copy h1{font-size:clamp(36px,5vw,62px);line-height:1.04;margin:0 0 20px;letter-spacing:-.045em}.brand-copy p{color:#c4ddd4;line-height:1.7;font-size:16px;max-width:440px}.brand-foot{color:#a9c8bd;font-size:12px;position:relative;z-index:1}.login-side{display:grid;place-items:center;padding:32px}.login-card{width:min(100%,410px)}.login-card h2{font-size:29px;margin:0 0 8px;letter-spacing:-.03em}.sub{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 28px}.field{display:grid;gap:8px;margin:17px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce6e1;border-radius:12px;padding:13px 14px;background:white;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#178365;box-shadow:0 0 0 3px #17836518}.password-wrap{position:relative}.password-wrap input{padding-right:48px}.toggle-pass{position:absolute;right:8px;top:7px;border:0;background:transparent;padding:7px;color:var(--muted)}.primary{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 18px;font-weight:750;transition:.2s}.primary:hover{background:var(--green2);transform:translateY(-1px)}.primary:disabled{opacity:.55;cursor:not-allowed;transform:none}.login-btn{width:100%;margin-top:9px}.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:18px}.error{background:#fff0ef;color:#a33b36;border:1px solid #f4d2cf;border-radius:10px;padding:11px 13px;font-size:13px;margin:12px 0}.success{background:#eaf8f0;color:#176b46;border:1px solid #ccebd8;border-radius:10px;padding:11px 13px;font-size:13px;margin:12px 0}
+    .app{min-height:100vh}.topbar{height:72px;background:var(--green);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,54px);position:sticky;top:0;z-index:20;box-shadow:0 4px 20px #062b251c}.top-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.07em}.top-brand .logo-mark{width:38px;height:38px;border-radius:12px}.top-actions{display:flex;align-items:center;gap:14px}.user-chip{display:flex;align-items:center;gap:9px;font-size:13px}.avatar{width:35px;height:35px;background:#d6eee3;color:var(--green);border-radius:50%;display:grid;place-items:center;font-weight:800}.logout{background:#ffffff18;color:white;border:1px solid #ffffff38;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700}.layout{max-width:1240px;margin:auto;padding:30px clamp(16px,3vw,34px) 60px;display:grid;grid-template-columns:225px 1fr;gap:28px}.sidebar{align-self:start;position:sticky;top:98px}.side-label{font-size:10px;color:#9aa9a3;letter-spacing:.13em;font-weight:800;margin:7px 12px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:11px;color:#61716b;font-weight:650;font-size:13px;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#e3f1eb;color:var(--green)}.nav-ico{width:20px;text-align:center;font-size:17px}.sidebar-note{margin-top:25px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:12px;color:var(--muted);line-height:1.6}.main{min-width:0}.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin:3px 0 22px}.welcome h1{font-size:25px;letter-spacing:-.04em;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:13px}.period{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;font-size:12px;color:#53635d}.balance-card{background:linear-gradient(120deg,#073b32,#0b624c);color:#fff;border-radius:20px;padding:25px 27px;box-shadow:var(--shadow);position:relative;overflow:hidden}.balance-card:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff19;border-radius:50%;right:-80px;top:-150px;box-shadow:0 0 0 32px #ffffff08,0 0 0 66px #ffffff05}.balance-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.balance-label{font-size:12px;color:#c1ded3;letter-spacing:.08em;font-weight:700}.balance-amount{font-size:clamp(28px,4vw,39px);font-weight:800;letter-spacing:-.04em;margin:14px 0 5px;position:relative;z-index:1}.balance-caption{font-size:12px;color:#b8d5ca;position:relative;z-index:1}.balance-foot{display:flex;gap:24px;margin-top:25px;padding-top:17px;border-top:1px solid #ffffff25;position:relative;z-index:1}.balance-foot span{display:block;color:#c1ded3;font-size:11px;margin-bottom:6px}.balance-foot strong{font-size:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 24px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 15px #163b2e05}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:#e7f4ed;display:grid;place-items:center}.stat strong{display:block;font-size:20px;margin-top:13px;letter-spacing:-.03em}.stat small{font-size:11px;color:var(--muted)}.section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 15px #163b2e04}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.section-head h3{font-size:15px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.text-btn{border:0;background:transparent;color:#087454;font-weight:750;font-size:12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8b9993;font-size:10px;letter-spacing:.07em;text-transform:uppercase;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid #eff3f1;font-size:12px}tbody tr:last-child td{border-bottom:0}.amount-plus{color:#138052;font-weight:750}.amount-minus{color:var(--red);font-weight:750}.pill{display:inline-flex;padding:5px 8px;border-radius:30px;background:#eaf7ef;color:#18734c;font-size:10px;font-weight:750}.pill.red{background:#fff0ef;color:#b14b46}.empty{text-align:center;padding:32px 12px;color:#84928c;font-size:13px}.page{display:none}.page.active{display:block}.page-title{font-size:24px;margin:0 0 5px}.page-desc{color:var(--muted);font-size:13px;margin:0 0 22px}.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.filter-row input,.filter-row select{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:white;font-size:12px;color:var(--ink)}.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.admin-form .wide{grid-column:1/-1}.admin-form button{align-self:end;margin:0 0 17px}.profile-box{display:flex;align-items:center;gap:16px;padding:18px;background:#f7faf8;border-radius:13px}.profile-avatar{width:58px;height:58px;border-radius:17px;background:#dff1e7;color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:800}.profile-box h3{margin:0 0 5px}.profile-box p{margin:0;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:22px;right:22px;background:#173e32;color:white;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;z-index:60;max-width:min(90vw,400px)}.mobile-nav{display:none}
+    @media(max-width:800px){.login-wrap{grid-template-columns:1fr}.login-brand{display:none}.login-side{min-height:100vh;background:var(--bg)}.login-card{background:white;padding:27px 22px;border-radius:20px;box-shadow:var(--shadow)}.layout{display:block;padding:22px 15px 95px}.sidebar{display:none}.topbar{height:64px;padding:0 15px}.top-brand{font-size:12px}.top-brand .logo-mark{width:34px;height:34px}.user-chip span{display:none}.logout{padding:8px;font-size:11px}.welcome h1{font-size:22px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:16px}.stat-top{font-size:10px}.stat-icon{width:27px;height:27px}.balance-card{padding:21px}.balance-foot{gap:17px}.balance-foot strong{font-size:13px}.section{padding:15px;margin:13px 0}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.mobile-nav button{border:0;background:transparent;color:#7d8b85;font-size:9px;display:grid;justify-items:center;gap:4px;min-width:52px}.mobile-nav button.active{color:var(--green);font-weight:800}.mobile-nav b{font-size:18px;font-weight:500}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}}
+    @media(max-width:390px){.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;justify-content:space-between}.stat strong{margin:0}.balance-foot{gap:12px}.balance-foot>div{flex:1}}
+
+    /* SEASONAL THEME — CHRISTMAS & NEW YEAR 2027 */
+    :root{
+      --green:#123f32;
+      --green2:#1b5b45;
+      --mint:#e8f0e9;
+      --bg:#f7f7f2;
+      --ink:#1d2d27;
+      --muted:#78847d;
+      --line:#e8e5d8;
+      --white:#fff;
+      --red:#b84d4d;
+      --gold:#c9a45b;
+      --shadow:0 14px 38px rgba(18,63,50,.09);
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 8% 0%,rgba(201,164,91,.08),transparent 32%),
+        var(--bg);
+    }
+    .login-wrap{background:#fffdf8}
+    .login-brand{
+      background:
+        radial-gradient(circle at 16% 14%,rgba(201,164,91,.24),transparent 30%),
+        radial-gradient(circle at 88% 82%,rgba(255,255,255,.10),transparent 28%),
+        linear-gradient(145deg,#0b3027 0%,#174b39 58%,#0d392d 100%);
+    }
+    .login-brand:before{
+      content:"✦  ❄  ✧  ❄  ✦";
+      position:absolute;right:7%;top:17%;
+      color:rgba(255,255,255,.30);font-size:clamp(22px,3vw,38px);
+      letter-spacing:.45em;pointer-events:none;transform:rotate(-9deg);
+    }
+    .brand-logo .logo-mark,.top-brand .logo-mark{
+      border-color:rgba(222,190,124,.8);
+      color:#f0d69c;
+      box-shadow:inset 0 0 0 1px rgba(201,164,91,.15);
+    }
+    .brand-copy h1{color:#fff8e9}
+    .brand-copy p{color:#d4e2d8}
+    .brand-copy:after{
+      content:"SEASON'S GREETINGS  •  MERRY CHRISTMAS  •  HAPPY NEW YEAR 2027";
+      display:inline-block;margin-top:22px;padding:10px 13px;
+      border:1px solid rgba(220,190,128,.55);border-radius:999px;
+      color:#f0d69c;background:rgba(255,255,255,.06);
+      font-size:10px;font-weight:800;letter-spacing:.12em;line-height:1.5;
+    }
+    .brand-foot{color:#d0c29e}
+    .login-side{background:linear-gradient(145deg,#fffdf8,#f5f5ee)}
+    .login-card h2{color:var(--green)}
+    .login-card>div:first-child{color:#a9823e!important}
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,91,.16)
+    }
+    .primary{background:linear-gradient(110deg,#123f32,#1b5b45);border:1px solid #c5a15c}
+    .primary:hover{background:linear-gradient(110deg,#1b5b45,#28694f)}
+    .topbar{
+      background:linear-gradient(105deg,#0d3329,#174b39 65%,#0d392d);
+      border-bottom:1px solid rgba(201,164,91,.65);
+    }
+    .top-brand{color:#fff8e9}
+    .top-brand span{color:#e4d2a8!important}
+    .avatar{background:#efe5cc;color:#174b39}
+    .logout{border-color:rgba(224,194,132,.55);color:#fff8e9}
+    .layout{background:transparent}
+    .side-label{color:#a18a5c}
+    .nav button{color:#64746b}
+    .nav button.active,.nav button:hover{background:#e9eee6;color:#174b39}
+    .sidebar-note,.section,.stat{
+      border-color:#e8e2d2;
+      box-shadow:0 5px 18px rgba(18,63,50,.035);
+    }
+    .balance-card{
+      background:
+        radial-gradient(circle at 92% 12%,rgba(226,196,133,.20),transparent 26%),
+        linear-gradient(120deg,#10392e,#1a5942);
+      border:1px solid rgba(201,164,91,.72);
+    }
+    .balance-card:after{
+      border-color:rgba(231,208,160,.22);
+      box-shadow:0 0 0 32px rgba(231,208,160,.06),0 0 0 66px rgba(231,208,160,.035);
+    }
+    .balance-label{color:#e4d3aa}
+    .balance-caption,.balance-foot span{color:#d1dfd5}
+    .stat-icon,.profile-avatar{background:#f1ead8;color:#174b39}
+    .text-btn{color:#98763b}
+    .pill{background:#e9f0e8;color:#236447}
+    .pill.red{background:#fbefeb;color:#a94e43}
+    th{color:#9a875e}
+    td{border-bottom-color:#f0eee6}
+    .mobile-nav{border-top-color:#e6dfce}
+    .mobile-nav button.active{color:#174b39}
+    .toast{background:#123f32;border:1px solid #c9a45b}
+    @media(max-width:800px){
+      .login-side{background:linear-gradient(145deg,#f7f7f2,#fffdf8)}
+      .login-card{border:1px solid #e8e2d2}
+    }
+
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-brand">
+      <div class="brand-logo"><div class="logo-mark">K</div><div>KHAI RENTCAR<br><span style="font-size:10px;font-weight:500;color:#b9d7cb">DRIVER FINANCIAL PORTAL</span></div></div>
+      <div class="brand-copy"><h1>Urus keuangan kerja, lebih mudah.</h1><p>Portal pribadi driver KHAI Rentcar untuk memantau perjalanan, penghasilan, potongan, dan saldo bersih dalam satu tempat.</p></div>
+      <div class="brand-foot">© <span id="year"></span> KHAI Rentcar · Private Driver Portal</div>
+    </div>
+    <div class="login-side"><form id="loginForm" class="login-card">
+      <div style="font-size:12px;color:#0b7657;font-weight:800;letter-spacing:.12em;margin-bottom:13px">WELCOME BACK</div>
+      <h2>Masuk ke akun</h2><p class="sub">Admin dapat masuk menggunakan email. Driver masuk menggunakan ID driver dan password yang diberikan administrator.</p>
+      <div class="field"><label for="username">Email Admin / ID Driver</label><input id="username" autocomplete="username" placeholder="Email admin atau ID driver" required /></div>
+      <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required /><button type="button" id="togglePass" class="toggle-pass" aria-label="Tampilkan password">◉</button></div></div>
+      <div id="loginError" class="error hidden" role="alert"></div>
+      <button id="loginButton" class="primary login-btn" type="submit">Login <span aria-hidden="true">→</span></button>
+      <p class="notice">Akses terbatas untuk personel KHAI Rentcar. Jika mengalami kendala login, hubungi administrator.</p>
+    </form></div>
+  </section>
+
+  <section id="appScreen" class="app hidden">
+    <header class="topbar"><div class="top-brand"><div class="logo-mark">K</div><div>KHAI <span style="font-weight:500;color:#b8d5ca">DRIVER FINANCE</span><small style="display:block;font-size:8px;letter-spacing:.15em;color:#e4d2a8;margin-top:2px">SEASON'S GREETINGS • 2027</small></div></div><div class="top-actions"><div class="user-chip"><div id="topAvatar" class="avatar">D</div><span id="topName">Driver</span></div><button id="logoutButton" class="logout">Keluar ↗</button></div></header>
+    <div class="layout">
+      <aside class="sidebar"><div class="side-label">MENU UTAMA</div><nav class="nav" id="sideNav"><button data-page="dashboard" class="active"><span class="nav-ico">⌂</span>Dashboard</button><button data-page="trips"><span class="nav-ico">▤</span>Table Perjalanan</button><button data-page="salary"><span class="nav-ico">▣</span>Gaji & Netpay</button><button data-page="deductions"><span class="nav-ico">⇩</span>Potongan</button><button data-page="history"><span class="nav-ico">◷</span>Riwayat Transaksi</button><button data-page="profile"><span class="nav-ico">◎</span>Profil Saya</button><button data-page="admin" id="adminNav" class="hidden"><span class="nav-ico">⚙</span>Admin Keuangan</button></nav><div class="sidebar-note">🔒 <b>Data pribadi</b><br>Informasi keuangan hanya dapat dilihat oleh akun yang berwenang.</div></aside>
+      <main class="main">
+        <section id="page-dashboard" class="page active">
+          <div class="welcome"><div><h1 id="greeting">Selamat datang</h1><p>Berikut ringkasan keuangan dan aktivitas Anda.</p></div><div class="period" id="currentPeriod">Periode berjalan</div></div>
+          <div class="balance-card"><div class="balance-top"><div class="balance-label">TOTAL NETPAY / BALANCE</div><div style="font-size:11px;color:#c4dfd5">● LIVE DATA</div></div><div class="balance-amount" id="balanceAmount">Rp 0</div><div class="balance-caption">Saldo bersih berdasarkan transaksi yang tercatat</div><div class="balance-foot"><div><span>Total pemasukan</span><strong id="balanceIncome">Rp 0</strong></div><div><span>Total potongan</span><strong id="balanceDeduction">Rp 0</strong></div></div></div>
+          <div class="stats"><div class="stat"><div><div class="stat-top">Total gaji <span class="stat-icon">↗</span></div><strong id="statSalary">Rp 0</strong><small>Akumulasi pemasukan</small></div></div><div class="stat"><div><div class="stat-top">Total potongan <span class="stat-icon">↘</span></div><strong id="statDeduction">Rp 0</strong><small>Kasbon dan potongan lain</small></div></div><div class="stat"><div><div class="stat-top">Jumlah perjalanan <span class="stat-icon">▤</span></div><strong id="statTrips">0</strong><small>Perjalanan tercatat</small></div></div></div>
+          <section class="section"><div class="section-head"><div><h3>Transaksi terbaru</h3><p>Aktivitas pemasukan dan potongan terakhir</p></div><button class="text-btn" data-goto="history">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Deskripsi</th><th>Kategori</th><th>Jumlah</th></tr></thead><tbody id="recentRows"><tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr></tbody></table></div></section>
+        </section>
+        <section id="page-trips" class="page"><h1 class="page-title">Table Perjalanan</h1><p class="page-desc">Daftar pekerjaan dan perjalanan yang tercatat untuk akun Anda.</p><div class="section"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Tujuan / Deskripsi</th><th>Unit</th><th>Penghasilan</th><th>Status</th></tr></thead><tbody id="tripRows"><tr><td colspan="5" class="empty">Belum ada data perjalanan.</td></tr></tbody></table></div></div></section>
+        <section id="page-salary" class="page"><h1 class="page-title">Gaji & Netpay</h1><p class="page-desc">Rincian pemasukan dan perhitungan saldo bersih Anda.</p><div class="balance-card"><div class="balance-label">NETPAY / BALANCE</div><div class="balance-amount" id="salaryBalance">Rp 0</div><div class="balance-caption">Pemasukan dikurangi seluruh potongan</div></div><div class="stats"><div class="stat"><div><div class="stat-top">Total pemasukan</div><strong id="salaryIncome">Rp 0</strong></div></div><div class="stat"><div><div class="stat-top">Total potongan</div><strong id="salaryDeduction">Rp 0</strong></div></div><div class="stat"><div><div class="stat-top">Transaksi</div><strong id="salaryCount">0</strong></div></div></div><div class="section"><div class="section-head"><div><h3>Rincian pemasukan</h3><p>Seluruh transaksi yang menambah penghasilan</p></div></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th></tr></thead><tbody id="incomeRows"><tr><td colspan="4" class="empty">Belum ada pemasukan.</td></tr></tbody></table></div></div></section>
+        <section id="page-deductions" class="page"><h1 class="page-title">Potongan & Kasbon</h1><p class="page-desc">Lihat rincian potongan yang dicatat oleh administrator.</p><div class="section"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jumlah</th></tr></thead><tbody id="deductionRows"><tr><td colspan="4" class="empty">Belum ada potongan.</td></tr></tbody></table></div></div></section>
+        <section id="page-history" class="page"><h1 class="page-title">Riwayat Transaksi</h1><p class="page-desc">Seluruh transaksi keuangan akun Anda.</p><div class="filter-row"><input id="historySearch" placeholder="Cari keterangan..."/><select id="historyType"><option value="all">Semua transaksi</option><option value="income">Pemasukan</option><option value="deduction">Potongan</option></select></div><div class="section"><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Tipe</th><th>Jumlah</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr></tbody></table></div></div></section>
+        <section id="page-profile" class="page"><h1 class="page-title">Profil Saya</h1><p class="page-desc">Informasi akun portal driver KHAI Rentcar.</p><div class="section"><div class="profile-box"><div class="profile-avatar" id="profileAvatar">D</div><div><h3 id="profileName">Driver</h3><p id="profileUsername">ID Driver</p><p style="margin-top:5px"><span class="pill">AKUN AKTIF</span></p></div></div><div style="padding-top:20px;display:grid;gap:14px;font-size:13px"><div><span style="color:var(--muted)">Nama akun</span><div id="profileEmail" style="font-weight:700;margin-top:4px">-</div></div><div><span style="color:var(--muted)">UID Firebase</span><div id="profileUid" style="font-weight:600;margin-top:4px;word-break:break-all;font-size:11px">-</div></div></div></div></section>
+        <section id="page-admin" class="page"><h1 class="page-title">Admin Keuangan</h1><p class="page-desc">Catat pemasukan, perjalanan, dan potongan untuk driver. Hanya akun dengan custom claim admin yang dapat menggunakan halaman ini.</p><div id="adminMessage" class="hidden"></div><div class="section"><div class="section-head"><div><h3>Tambah transaksi</h3><p>Data akan langsung disimpan ke Cloud Firestore.</p></div></div><form id="transactionForm" class="admin-form"><div class="field"><label for="txDriver">Driver</label><select id="txDriver" required><option value="">Memuat daftar driver...</option></select></div><div class="field"><label for="txType">Jenis transaksi</label><select id="txType" required><option value="income">Pemasukan / Gaji</option><option value="deduction">Potongan</option></select></div><div class="field"><label for="txAmount">Nominal (Rp)</label><input id="txAmount" type="number" min="1" step="1" placeholder="Contoh: 500000" required /></div><div class="field"><label for="txDate">Tanggal</label><input id="txDate" type="date" required /></div><div class="field"><label for="txCategory">Kategori</label><select id="txCategory" required><option value="Perjalanan">Perjalanan</option><option value="Gaji">Gaji</option><option value="Bonus">Bonus</option><option value="Kasbon">Kasbon</option><option value="Potongan">Potongan</option><option value="Lainnya">Lainnya</option></select></div><div class="field"><label for="txUnit">Unit kendaraan (opsional)</label><input id="txUnit" placeholder="Contoh: Innova Reborn" /></div><div class="field wide"><label for="txDescription">Keterangan</label><textarea id="txDescription" rows="2" placeholder="Contoh: Perjalanan antar-jemput tanggal ..." required></textarea></div><div class="wide"><button class="primary" type="submit" id="saveTxButton">Simpan transaksi</button></div></form></div><div class="section"><div class="section-head"><div><h3>Daftar driver</h3><p>Akun driver yang terdaftar di koleksi users.</p></div></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Username</th><th>UID</th></tr></thead><tbody id="adminDriverRows"><tr><td colspan="3" class="empty">Memuat data...</td></tr></tbody></table></div></div></section>
+      </main>
+    </div>
+    <nav class="mobile-nav" id="mobileNav"><button data-page="dashboard" class="active"><b>⌂</b>Home</button><button data-page="trips"><b>▤</b>Table</button><button data-page="salary"><b>▣</b>Gaji</button><button data-page="deductions"><b>⇩</b>Potongan</button><button data-page="profile"><b>◎</b>Profil</button></nav>
+  </section>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script type="module">
+    // 1) GANTI konfigurasi di bawah dengan Firebase Web App Config milik proyek BARU Anda.
+    // Firebase Console > Project settings > General > Your apps > SDK setup and configuration.
+    const firebaseConfig = {
+      apiKey: "AIzaSyByJrprxDsfyONhkdvkYrDRydJk_k4It5E",
+      authDomain: "khai-driver-finance.firebaseapp.com",
+      projectId: "khai-driver-finance",
+      storageBucket: "khai-driver-finance.firebasestorage.app",
+      messagingSenderId: "940475732068",
+      appId: "1:940475732068:web:2557cc25f8fc4f01828f71",
+      measurementId: "G-X9TMEJLCCD"
+    };
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, query, where, orderBy, limit, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+    const $ = (id) => document.getElementById(id);
+    const rupiah = (n) => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
+    const dateFmt = (s) => { if(!s) return '-'; const d = typeof s === 'string' ? new Date(s+'T00:00:00') : s.toDate?.() || new Date(s); return isNaN(d) ? '-' : new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'short',year:'numeric'}).format(d); };
+    const safe = (s='') => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let app, auth, db, currentUser=null, profile={}, isAdmin=false, transactions=[], drivers=[];
+
+    $('year').textContent = new Date().getFullYear();
+    $('currentPeriod').textContent = new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date());
+    $('txDate').value = new Date().toISOString().slice(0,10);
+
+    function showToast(msg){ $('toast').textContent=msg; $('toast').classList.remove('hidden'); setTimeout(()=>$('toast').classList.add('hidden'),3200); }
+    function showLoginError(msg){ $('loginError').textContent=msg; $('loginError').classList.remove('hidden'); }
+    function usernameToEmail(username){ const value=username.trim(); return value.includes('@') ? value.toLowerCase() : value.toLowerCase()+'@khai.local'; }
+    function setBusy(b){ $('loginButton').disabled=b; $('loginButton').textContent=b?'Memproses...':'Login →'; }
+
+    $('togglePass').addEventListener('click',()=>{ const p=$('password'); p.type=p.type==='password'?'text':'password'; });
+    $('loginForm').addEventListener('submit',async(e)=>{
+      e.preventDefault(); $('loginError').classList.add('hidden');
+      if(!auth){ showLoginError('Firebase belum dikonfigurasi. Isi firebaseConfig terlebih dahulu.'); return; }
+      const username=$('username').value.trim(); const password=$('password').value;
+      const isEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username);
+      const isDriverId=/^[a-zA-Z0-9._-]{3,40}$/.test(username);
+      if(!isEmail && !isDriverId){ showLoginError('Masukkan email admin yang valid atau ID Driver yang benar.'); return; }
+      setBusy(true);
+      try{ await signInWithEmailAndPassword(auth,usernameToEmail(username),password); }
+      catch(err){ console.error(err); const map={ 'auth/invalid-credential':'ID Driver atau password salah.','auth/user-not-found':'Akun tidak ditemukan.','auth/wrong-password':'Password salah.','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Periksa koneksi internet Anda.' }; showLoginError(map[err.code]||'Login gagal. Periksa ID Driver dan password.'); }
+      finally{ setBusy(false); }
+    });
+
+    $('logoutButton').addEventListener('click',async()=>{ if(auth) await signOut(auth); });
+    function navigate(page){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); $('page-'+page)?.classList.add('active'); document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page)); window.scrollTo({top:0,behavior:'smooth'}); }
+    document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+    document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
+
+    function renderRows(target,items,columns,emptyText){
+      const body=$(target); if(!items.length){body.innerHTML=`<tr><td colspan="${columns}" class="empty">${safe(emptyText)}</td></tr>`;return;}
+      body.innerHTML=items.map(t=>{
+        const positive=t.type==='income'; const amount=`<span class="${positive?'amount-plus':'amount-minus'}">${positive?'+':'−'} ${rupiah(t.amount)}</span>`;
+        return `<tr><td>${dateFmt(t.date)}</td><td>${safe(t.description||'-')}</td><td>${safe(t.category||'-')}</td>${columns===5?`<td><span class="pill ${positive?'':'red'}">${positive?'Pemasukan':'Potongan'}</span></td>`:''}<td>${amount}</td></tr>`;
+      }).join('');
+    }
+    function renderTrips(){
+      const items=transactions.filter(t=>t.type==='income' && (String(t.category||'').toLowerCase()==='perjalanan'||t.unit));
+      $('tripRows').innerHTML=items.length?items.map(t=>`<tr><td>${dateFmt(t.date)}</td><td>${safe(t.description||'-')}</td><td>${safe(t.unit||'-')}</td><td class="amount-plus">+ ${rupiah(t.amount)}</td><td><span class="pill">Tercatat</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Belum ada data perjalanan.</td></tr>';
+    }
+    function renderAll(){
+      const income=transactions.filter(t=>t.type==='income').reduce((a,t)=>a+(Number(t.amount)||0),0);
+      const deduction=transactions.filter(t=>t.type==='deduction').reduce((a,t)=>a+(Number(t.amount)||0),0);
+      const trips=transactions.filter(t=>t.type==='income'&&(String(t.category||'').toLowerCase()==='perjalanan'||t.unit)).length;
+      $('balanceAmount').textContent=rupiah(income-deduction); $('balanceIncome').textContent=rupiah(income); $('balanceDeduction').textContent=rupiah(deduction);
+      $('statSalary').textContent=rupiah(income); $('statDeduction').textContent=rupiah(deduction); $('statTrips').textContent=trips;
+      $('salaryBalance').textContent=rupiah(income-deduction); $('salaryIncome').textContent=rupiah(income); $('salaryDeduction').textContent=rupiah(deduction); $('salaryCount').textContent=transactions.length;
+      const recent=[...transactions].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+      $('recentRows').innerHTML=recent.length?recent.map(t=>`<tr><td>${dateFmt(t.date)}</td><td>${safe(t.description||'-')}</td><td>${safe(t.category||'-')}</td><td class="${t.type==='income'?'amount-plus':'amount-minus'}">${t.type==='income'?'+':'−'} ${rupiah(t.amount)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>';
+      renderTrips(); renderRows('incomeRows',transactions.filter(t=>t.type==='income'),4,'Belum ada pemasukan.'); renderRows('deductionRows',transactions.filter(t=>t.type==='deduction'),4,'Belum ada potongan.'); renderHistory();
+    }
+    function renderHistory(){
+      const term=($('historySearch')?.value||'').toLowerCase(); const type=$('historyType')?.value||'all';
+      const filtered=transactions.filter(t=>(type==='all'||t.type===type)&&(`${t.description||''} ${t.category||''}`).toLowerCase().includes(term));
+      $('historyRows').innerHTML=filtered.length?filtered.map(t=>`<tr><td>${dateFmt(t.date)}</td><td>${safe(t.description||'-')}</td><td>${safe(t.category||'-')}</td><td><span class="pill ${t.type==='income'?'':'red'}">${t.type==='income'?'Pemasukan':'Potongan'}</span></td><td class="${t.type==='income'?'amount-plus':'amount-minus'}">${t.type==='income'?'+':'−'} ${rupiah(t.amount)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Tidak ada transaksi yang cocok.</td></tr>';
+    }
+    $('historySearch').addEventListener('input',renderHistory); $('historyType').addEventListener('change',renderHistory);
+
+    async function loadDriverData(user){
+      const userRef=doc(db,'users',user.uid); const snap=await getDoc(userRef);
+      if(!snap.exists()) throw new Error('Profil driver belum dibuat oleh admin. Hubungi administrator.');
+      profile=snap.data();
+      const claims=await user.getIdTokenResult(true); isAdmin=claims.claims.admin===true;
+      $('topName').textContent=profile.name||profile.username||'Driver'; $('topAvatar').textContent=(profile.name||profile.username||'D').charAt(0).toUpperCase();
+      $('greeting').textContent='Halo, '+(profile.name||profile.username||'Driver');
+      $('profileName').textContent=profile.name||'Driver'; $('profileUsername').textContent='@'+(profile.username||'-'); $('profileAvatar').textContent=(profile.name||'D').charAt(0).toUpperCase(); $('profileEmail').textContent=profile.username||user.email||'-'; $('profileUid').textContent=user.uid;
+      $('adminNav').classList.toggle('hidden',!isAdmin);
+      const q=query(collection(db,'transactions'),where('driverUid','==',user.uid),orderBy('date','desc'),limit(500));
+      const txSnap=await getDocs(q); transactions=txSnap.docs.map(d=>({id:d.id,...d.data()})); renderAll();
+      if(isAdmin) await loadAdminDrivers();
+    }
+    async function loadAdminDrivers(){
+      const snap=await getDocs(query(collection(db,'users'),limit(100))); drivers=snap.docs.map(d=>({uid:d.id,...d.data()}));
+      $('txDriver').innerHTML='<option value="">Pilih driver</option>'+drivers.map(d=>`<option value="${safe(d.uid)}">${safe(d.name||d.username||d.uid)}</option>`).join('');
+      $('adminDriverRows').innerHTML=drivers.length?drivers.map(d=>`<tr><td>${safe(d.name||'-')}</td><td>${safe(d.username||'-')}</td><td style="font-size:10px">${safe(d.uid)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Belum ada profil driver.</td></tr>';
+    }
+    $('transactionForm').addEventListener('submit',async(e)=>{
+      e.preventDefault(); if(!isAdmin){showToast('Akses admin diperlukan.');return;}
+      const driverUid=$('txDriver').value, amount=Number($('txAmount').value), type=$('txType').value;
+      if(!driverUid||!Number.isFinite(amount)||amount<=0){showToast('Periksa driver dan nominal transaksi.');return;}
+      const btn=$('saveTxButton');btn.disabled=true;btn.textContent='Menyimpan...';
+      try{
+        await addDoc(collection(db,'transactions'),{driverUid,type,amount, date:$('txDate').value,category:$('txCategory').value,unit:$('txUnit').value.trim(),description:$('txDescription').value.trim(),createdAt:serverTimestamp(),createdBy:currentUser.uid});
+        $('transactionForm').reset();$('txDate').value=new Date().toISOString().slice(0,10);showToast('Transaksi berhasil disimpan.');
+      }catch(err){console.error(err);showToast('Gagal menyimpan transaksi. Periksa Security Rules Firestore.');}
+      finally{btn.disabled=false;btn.textContent='Simpan transaksi';}
+    });
+
+    function showApp(){ $('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden'); }
+    function showLogin(){ $('appScreen').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('password').value=''; }
+
+    const configured= firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('GANTI_') && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith('GANTI_');
+    if(configured){
+      try{app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+        onAuthStateChanged(auth,async(user)=>{
+          currentUser=user;
+          if(!user){showLogin();return;}
+          try{await loadDriverData(user);showApp();navigate('dashboard');}
+          catch(err){console.error(err);await signOut(auth);showLogin();showLoginError(err.message||'Profil akun belum siap. Hubungi admin.');}
+        });
+      }catch(err){console.error(err);showLoginError('Konfigurasi Firebase tidak valid.');}
+    } else {
+      $('loginForm').addEventListener('submit',e=>{e.preventDefault();showLoginError('Konfigurasi Firebase belum diisi. Buka index.html dan isi firebaseConfig dari Firebase Console.');});
+    }
+  </script>
+</body>
+</html>
