@@ -95,7 +95,7 @@
 <div class="field"><label>Destinations</label><input id="jobDestinations" placeholder="" required></div><div class="field"><label>Duration</label><input id="jobDuration" placeholder=""></div>
 <div class="field wide"><label>Notes</label><textarea id="jobNotes" rows="2" placeholder=""></textarea></div><div class="field"><label>Premi (Rp) — opsional</label><input id="jobPremi" type="number" min="0" step="1" placeholder="Isi nominal premi jika ada"></div><div class="wide"><button class="primary" id="saveJobButton">Submit</button></div></form></div>
 <div class="section"><div class="section-head"><div><h3>Input Transaksi Keuangan</h3><p>Income menambah saldo; deduction dan cashout mengurangi saldo.</p></div></div><form id="transactionForm" class="admin-form">
-<div class="field"><label>Driver</label><select id="txDriver" required></select></div><div class="field"><label>Jenis transaksi</label><select id="txType" required><option value="income">Income / Pemasukan</option><option value="deduction">Deduction / Potongan</option><option value="cashout">Cashout / Penarikan</option></select></div>
+<div class="field"><label>Driver</label><select id="txDriver" required></select></div><div class="field"><label>Jenis transaksi</label><select id="txType" required><option value="income">Income</option><option value="deduction">Deduction</option><option value="cashout">Cashout</option></select></div>
 <div class="field"><label>Kategori</label><select id="txCategory" required></select></div><div class="field"><label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" step="1" placeholder="" required></div>
 <div class="field"><label>Tanggal</label><input id="txDate" type="date" required></div>
 <div class="field wide"><label>Keterangan</label><textarea id="txDescription" rows="2" placeholder="" required></textarea></div><div class="wide"><button class="primary" id="saveTxButton">Submit</button></div></form></div>
@@ -120,7 +120,7 @@ const currentMonth=()=>today().slice(0,7);
 $('dashboardMonth').value=currentMonth();
 let app,auth,db,currentUser=null,profile={},isAdmin=false,transactions=[],jobs=[],drivers=[],adminAllJobs=[],adminAllTransactions=[];
 async function getAllDocsPaged(ref){const out=[];let cursor=null;while(true){const q=cursor?query(ref,limit(500),startAfter(cursor)):query(ref,limit(500));const snap=await getDocs(q);out.push(...snap.docs);if(snap.size<500)break;cursor=snap.docs[snap.docs.length-1];}return out;}
-const categories={income:['Premi','Pembayaran utang','Pembayaran personal mobil','Income lainnya'],deduction:['Cuci kendaraan','Iuran bulanan','Kasbon uang','Personal mobil','Deduction lainnya'],cashout:['Cashout driver','Penarikan saldo lainnya']};
+const categories={income:['Premi','Pembayaran','Pembayaran Personal','Income lainnya'],deduction:['Cuci','Iuran','Kasbon','Personal','Deduction lainnya'],cashout:['Cashout','Penarikan saldo lainnya']};
 $('year').textContent=new Date().getFullYear();$('currentPeriod').textContent=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(new Date());
 $('txDate').value=today();$('jobDate').value=today();
 function toast(m){$('toast').textContent=m;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3000)}
