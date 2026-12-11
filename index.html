@@ -74,6 +74,7 @@
   .driver-trip-tools input,.driver-trip-tools .primary{width:100%;min-width:0}
   .driver-trip-tools .primary{min-height:44px}
 }
+.edit-dialog{border:1px solid var(--gold);border-radius:16px;padding:20px;width:min(560px,94vw);max-height:90vh}.edit-dialog::backdrop{background:#0b302799}.dialog-actions{display:flex;gap:10px;justify-content:flex-end}.dialog-actions button{width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -132,6 +133,66 @@
 </section>
 </main></div><nav class="mobile-nav" id="mobileNav"><button data-page="dashboard" class="active"><b>⌂</b>Home</button><button data-page="trips"><b>▤</b>Table</button><button data-page="salary"><b>▣</b>Premi</button><button data-page="deductions"><b>⇩</b>Potongan</button><button data-page="profile"><b>◎</b>Profil</button></nav></section>
 <div id="toast" class="toast hidden" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const style=document.createElement('style');
+style.textContent=`
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.admin-tabs button{border:1px solid var(--line);background:#fff;color:var(--g);border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700;min-height:44px}
+.admin-tabs button[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--gold)}
+.admin-search{width:100%;border:1px solid #dce6e1;border-radius:11px;padding:12px;margin-bottom:10px;font-size:14px}
+#page-admin td,#adminMonthlySection td,#adminOverview td{font-size:13px}
+#page-admin .field label{font-size:13px}
+#page-admin tbody tr:nth-child(even),#adminMonthlySection tbody tr:nth-child(even){background:#f8f9f5}
+.money-hint{font-size:14px;font-weight:800;color:var(--g2)}`;
+document.head.append(style);
+
+// Tombol admin di menu HP (sebelumnya belum ada)
+const mobile=document.createElement('button');
+mobile.dataset.page='admin';mobile.className='hidden';mobile.innerHTML='<b>✚</b>Input';
+$('mobileNav').lastElementChild.before(mobile);
+
+// Halaman admin dibagi menjadi tab
+const secs=[...$('page-admin').querySelectorAll(':scope > .section')];
+const bar=document.createElement('div');bar.className='admin-tabs';
+const show=i=>{secs.forEach((s,n)=>s.classList.toggle('hidden',n!==i));[...bar.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+['Isi perjalanan','Isi transaksi','Data perjalanan','Data transaksi','Daftar driver'].forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>show(i);bar.append(b)});
+secs[0].before(bar);show(0);
+
+// Kotak pencarian di tabel data
+[2,3].forEach(i=>{
+ const box=document.createElement('input'),body=secs[i].querySelector('tbody');
+ box.type='search';box.className='admin-search';box.placeholder='Cari driver, bulan (mis. Des 2026), unit, keterangan...';
+ secs[i].querySelector('.table-wrap').before(box);
+ const filter=()=>{const q=box.value.trim().toLowerCase();[...body.rows].forEach(r=>r.classList.toggle('hidden',!r.textContent.toLowerCase().includes(q)))};
+ box.oninput=filter;new MutationObserver(filter).observe(body,{childList:true});
+});
+
+// Nominal tampil dalam format Rupiah saat diketik
+['jobPremi','txAmount'].forEach(id=>{
+ const el=$(id),out=document.createElement('span');out.className='money-hint';el.after(out);
+ el.addEventListener('input',()=>out.textContent=el.value?'Rp '+Number(el.value).toLocaleString('id-ID'):'');
+ el.form.addEventListener('reset',()=>out.textContent='');
+});
+
+// Menu khusus admin, kembali normal untuk driver
+const nav=$('adminNav');
+const apply=()=>{
+ const admin=!nav.classList.contains('hidden');
+ mobile.classList.toggle('hidden',!admin);
+ document.querySelectorAll('[data-page="salary"],[data-page="deductions"],[data-page="history"]').forEach(b=>b.classList.toggle('hidden',admin));
+ $('tripRows').closest('.section').classList.toggle('hidden',admin);
+ document.querySelector('.driver-trip-tools').classList.toggle('hidden',admin);
+ $('dashboardMonth').parentElement.classList.toggle('hidden',admin);
+ document.querySelector('#page-trips .page-title').textContent=admin?'Rekap Bulanan':'Table';
+ document.querySelector('#page-trips .page-desc').textContent=admin?'Pilih driver dan bulan, lalu tekan Search.':'Data On Job.';
+ document.querySelector('#sideNav [data-page="trips"]').textContent=admin?'▤ \u00a0 Rekap Bulanan':'▤ \u00a0 Table';
+ nav.textContent='⚙ \u00a0 Input & Kelola Data';
+};
+new MutationObserver(apply).observe(nav,{attributes:true});apply();
+})();
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
@@ -178,9 +239,10 @@ function renderAdminMonthlyTable(){const month=$('adminTableMonth').value,driver
 $('adminTableSearch').addEventListener('click',renderAdminMonthlyTable);
 $('adminDeleteMonth').addEventListener('click',async()=>{if(!isAdmin)return toast('Akses admin diperlukan.');renderAdminMonthlyTable();const month=$('adminTableMonth').value,driverUid=$('adminTableDriver').value;if(!month)return toast('Pilih bulan dan tahun terlebih dahulu.');const targetJobs=adminAllJobs.filter(j=>String(j.date||'').startsWith(month)&&(!driverUid||j.driverUid===driverUid));const targetTx=adminAllTransactions.filter(t=>String(t.date||'').startsWith(month)&&(!driverUid||t.driverUid===driverUid));const count=targetJobs.length+targetTx.length;if(!count)return toast('Tidak ada data untuk dihapus pada filter ini.');const driverName=driverUid?(drivers.find(d=>d.uid===driverUid)?.name||drivers.find(d=>d.uid===driverUid)?.username||'driver terpilih'):'SEMUA DRIVER';if(!confirm(`PERINGATAN: Hapus permanen ${count} data untuk ${driverName} pada bulan ${month}? Ini mencakup data perjalanan, pemasukan, deduction, dan cashout. Tindakan tidak dapat dibatalkan.`))return;const btn=$('adminDeleteMonth');btn.disabled=true;btn.textContent='Menghapus...';try{const refs=[...targetJobs.map(x=>doc(db,'jobs',x.id)),...targetTx.map(x=>doc(db,'transactions',x.id))];for(let i=0;i<refs.length;i+=450){const batch=writeBatch(db);refs.slice(i,i+450).forEach(ref=>batch.delete(ref));await batch.commit();}toast(`${count} data bulan ${month} berhasil dihapus.`);await loadAdminData();if(currentUser)await loadDriverData(currentUser);}catch(err){console.error(err);toast('Gagal menghapus data bulanan. Periksa koneksi dan Firestore Rules.');}finally{btn.disabled=false;btn.textContent='Hapus Permanen Data Bulanan';}});
 
-async function editJob(id){const j=(await getDoc(doc(db,'jobs',id))).data();if(!j)return toast('Data perjalanan tidak ditemukan.');const date=prompt('Tanggal (YYYY-MM-DD)',j.date||'');if(date===null)return;const unit=prompt('Unit',j.unit||'');if(unit===null)return;const job=prompt('Job',j.job||'');if(job===null)return;const po=prompt('PO',j.po||'');if(po===null)return;const user=prompt('User',j.user||'');if(user===null)return;const destinations=prompt('Destinations',j.destinations||'');if(destinations===null)return;const duration=prompt('Duration',j.duration||'');if(duration===null)return;const notes=prompt('Notes',j.notes||'');if(notes===null)return;try{await updateDoc(doc(db,'jobs',id),{date,unit,job,po,user,destinations,duration,notes});toast('Data perjalanan diperbarui.');await loadAdminData();if(j.driverUid===currentUser.uid){await loadDriverData(currentUser)}}catch(e){console.error(e);toast('Gagal mengedit perjalanan.')}}
+function formDialog(title,fields){return new Promise(done=>{const d=document.createElement('dialog');d.className='edit-dialog';d.innerHTML=`<form method="dialog" class="admin-form"><h3 class="wide">${safe(title)}</h3>${fields.map(([k,l,v,type,opts])=>`<div class="field"><label>${l}</label>${opts?`<select name="${k}">${opts.map(o=>`<option ${o===v?'selected':''}>${safe(o)}</option>`).join('')}</select>`:`<input name="${k}" type="${type||'text'}" value="${safe(v)}" ${type==='number'?'min="1"':''} ${type?'required':''}>`}</div>`).join('')}<div class="wide dialog-actions"><button value="cancel" formnovalidate class="admin-entry">Batal</button><button value="ok" class="primary">Simpan perubahan</button></div></form>`;document.body.append(d);d.addEventListener('close',()=>{const out=d.returnValue==='ok'?Object.fromEntries(new FormData(d.querySelector('form'))):null;d.remove();done(out)});d.showModal()})}
+async function editJob(id){const j=(await getDoc(doc(db,'jobs',id))).data();if(!j)return toast('Data perjalanan tidak ditemukan.');const v=await formDialog('Edit perjalanan',[['date','Tanggal',j.date||'','date'],['unit','Unit',j.unit||''],['job','Job',j.job||''],['po','PO',j.po||''],['user','User',j.user||''],['destinations','Tujuan',j.destinations||''],['duration','Durasi',j.duration||''],['notes','Catatan',j.notes||'']]);if(!v)return;try{await updateDoc(doc(db,'jobs',id),v);toast('Data perjalanan diperbarui.');await loadAdminData();if(j.driverUid===currentUser.uid)await loadDriverData(currentUser)}catch(e){console.error(e);toast('Gagal mengedit perjalanan.')}}
 async function deleteJob(id){if(!confirm('Hapus data perjalanan ini secara permanen?'))return;try{await deleteDoc(doc(db,'jobs',id));toast('Data perjalanan dihapus.');await loadAdminData();if(currentUser)await loadDriverData(currentUser)}catch(e){console.error(e);toast('Gagal menghapus perjalanan.')}}
-async function editTransaction(id){const t=(await getDoc(doc(db,'transactions',id))).data();if(!t)return toast('Transaksi tidak ditemukan.');const type=prompt('Jenis: income, deduction, cashout',t.type||'');if(type===null)return;if(!['income','deduction','cashout'].includes(type))return toast('Jenis transaksi tidak valid.');const category=prompt('Kategori',t.category||'');if(category===null)return;const amount=Number(prompt('Nominal angka (tanpa Rp)',String(t.amount||'')));if(!Number.isFinite(amount)||amount<=0)return toast('Nominal tidak valid.');const date=prompt('Tanggal (YYYY-MM-DD)',t.date||'');if(date===null)return;const description=prompt('Keterangan',t.description||'');if(description===null)return;try{await updateDoc(doc(db,'transactions',id),{type,category,amount,date,description});toast('Transaksi diperbarui.');await loadAdminData();await loadDriverData(currentUser)}catch(e){console.error(e);toast('Gagal mengedit transaksi.')}}
+async function editTransaction(id){const t=(await getDoc(doc(db,'transactions',id))).data();if(!t)return toast('Transaksi tidak ditemukan.');const cats=[...new Set([...Object.values(categories).flat(),t.category].filter(Boolean))];const v=await formDialog('Edit transaksi',[['type','Jenis',t.type,'',['income','deduction','cashout']],['category','Kategori',t.category,'',cats],['amount','Nominal (Rp)',t.amount||'','number'],['date','Tanggal',t.date||'','date'],['description','Keterangan',t.description||'']]);if(!v)return;v.amount=Number(v.amount);if(!(v.amount>0))return toast('Nominal tidak valid.');try{await updateDoc(doc(db,'transactions',id),v);toast('Transaksi diperbarui.');await loadAdminData();await loadDriverData(currentUser)}catch(e){console.error(e);toast('Gagal mengedit transaksi.')}}
 async function deleteTransaction(id){if(!confirm('Hapus transaksi ini secara permanen?'))return;try{await deleteDoc(doc(db,'transactions',id));toast('Transaksi dihapus.');await loadAdminData();await loadDriverData(currentUser)}catch(e){console.error(e);toast('Gagal menghapus transaksi.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-edit-job],[data-delete-job],[data-edit-tx],[data-delete-tx]');if(!b||!isAdmin)return;if(b.dataset.editJob)editJob(b.dataset.editJob);else if(b.dataset.deleteJob)deleteJob(b.dataset.deleteJob);else if(b.dataset.editTx)editTransaction(b.dataset.editTx);else if(b.dataset.deleteTx)deleteTransaction(b.dataset.deleteTx)});
 function downloadMonthlyPdf(){const month=$('dashboardMonth').value||currentMonth(),monthTx=transactions.filter(t=>String(t.date||'').startsWith(month)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')),monthJobs=jobs.filter(j=>String(j.date||'').startsWith(month)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));const sum=type=>monthTx.filter(t=>t.type===type).reduce((a,t)=>a+(Number(t.amount)||0),0),income=sum('income'),deduction=sum('deduction'),cashout=sum('cashout'),net=income-deduction-cashout;const rows=monthTx.map(t=>`<tr><td>${safe(dateFmt(t.date))}</td><td>${safe(t.type)}</td><td>${safe(t.category||'-')}</td><td>${safe(t.description||'-')}</td><td style="text-align:right">${safe(rupiah(t.amount))}</td></tr>`).join('');const trips=monthJobs.map(j=>`<tr><td>${safe(dateFmt(j.date))}</td><td>${safe(j.unit||'-')}</td><td>${safe(j.job||'-')}</td><td>${safe(j.po||'-')}</td><td>${safe(j.destinations||'-')}</td><td>${safe(j.duration||'-')}</td></tr>`).join('');const w=window.open('','_blank');if(!w)return toast('Izinkan pop-up browser untuk membuat PDF.');w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan ${safe(profile.name||profile.username||'Driver')} ${safe(month)}</title><style>body{font:12px Arial,sans-serif;color:#222;padding:28px}h1{color:#123f32;font-size:22px}h2{font-size:15px;margin-top:25px}p{margin:5px 0}.summary{display:flex;gap:12px;margin:18px 0}.summary div{border:1px solid #ccc;padding:12px;flex:1}.summary b{display:block;margin-top:7px;font-size:15px}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #ccc;padding:7px;text-align:left;font-size:10px}th{background:#edf2ee}.net{font-size:18px;color:#123f32;font-weight:bold}@media print{body{padding:0}}</style></head><body><h1>KHAI DRIVER FINANCE</h1><p><b>Laporan Bulanan Driver</b></p><p>Nama: ${safe(profile.name||'Driver')} | ID: ${safe(profile.username||'-')}</p><p>Periode: ${safe(month)}</p><div class="summary"><div>Total Income<b>${safe(rupiah(income))}</b></div><div>Total Deduction<b>${safe(rupiah(deduction))}</b></div><div>Total Cashout<b>${safe(rupiah(cashout))}</b></div></div><p class="net">NETPAY: ${safe(rupiah(net))}</p><h2>Riwayat Transaksi</h2><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Kategori</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Tidak ada transaksi</td></tr>'}</tbody></table><h2>Perjalanan</h2><table><thead><tr><th>Tanggal</th><th>Unit</th><th>Job</th><th>PO</th><th>Tujuan</th><th>Durasi</th></tr></thead><tbody>${trips||'<tr><td colspan="6">Tidak ada perjalanan</td></tr>'}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
